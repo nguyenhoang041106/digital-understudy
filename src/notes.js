@@ -1,7 +1,7 @@
 // Markdown notes for a second brain. The page only offers them as files; it never writes into a vault.
 import { INTERVIEW, PARTS } from './interview.js';
 import { testQuestion } from './work.js';
-import { liveLines, quoteHolds, whenAsked } from './profile.js';
+import { liveLines, usableLines, whenAsked } from './profile.js';
 import { scoreRound, scoreAll, verdict } from './score.js';
 import { many } from './text.js';
 
@@ -14,15 +14,15 @@ const head = (work, title, today) => `---\ntags: [me]\ncreated: ${today}\nupdate
 const share = (hits, n) => `${hits} of ${n}`;
 
 export function profileNote(work, today) {
-  const done = scoreAll(work), lines = liveLines(work);
+  const done = scoreAll(work), lines = usableLines(work), gone = liveLines(work).length - lines.length;
   const tested = done ? `Blind test so far: ${verdict(done).title}` : 'No blind test has been done yet, so nobody knows whether this profile predicts anything.';
   return `${head(work, 'How I choose', today)}${LIMITS}
 
 ${tested}
 
-Version ${work.profile.version} of the profile, ${many(lines.length, 'line')}. Each one stands on the words under it.
+Version ${work.profile.version} of the profile, ${many(lines.length, 'line')}. Each one stands on the words under it.${gone ? ` ${gone} more ${gone === 1 ? 'line is' : 'lines are'} left out, because the answer behind ${gone === 1 ? 'it' : 'them'} has changed or is held back.` : ''}
 
-${lines.map((l) => `- ${safe(l.text)} (${l.id})\n${l.evidence.map((e) => `  - “${safe(e.quote)}” (${e.from}${whenAsked(work, e.from)}${quoteHolds(work, e) ? '' : ', this answer has changed since'})`).join('\n')}`).join('\n') || 'No line yet.'}
+${lines.map((l) => `- ${safe(l.text)} (${l.id})\n${l.evidence.map((e) => `  - “${safe(e.quote)}” (${e.from}${whenAsked(work, e.from)})`).join('\n')}`).join('\n') || 'No line yet.'}
 `;
 }
 

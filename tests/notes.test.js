@@ -19,9 +19,9 @@ test('the profile note quotes every line and says what it must not be used for',
 
 test('the note of a real person does not say made up', () => { const work = workWithProfile(); work.madeUp = false; assert.doesNotMatch(profileNote(work, '2026-12-31'), /made up/i); });
 
-test('a line whose answer has changed is marked', () => {
+test('a line whose answer has changed stays out of the note', () => {
   const work = workWithProfile(); setAnswer(work, 'Q02', 'Something else entirely', NOW);
-  assert.match(profileNote(work, '2026-12-31'), /hẹn đến xem” \(Q02, this answer has changed since\)/);
+  assert.doesNotMatch(profileNote(work, '2026-12-31'), /hẹn đến xem/);
 });
 
 test('the result note gives the numbers, the verdict and each question', () => {
@@ -51,4 +51,11 @@ test('text from an answer cannot become a link, a tag, code or a property', () =
 test('a quote from a test question is shown with that question', () => {
   const work = workWithProfile(); addOwnLine(work, 'Takes the known place when alone.', { from: 'T10', quote: 'A place you know' }, NOW);
   assert.match(profileNote(work, '2026-12-31'), /“A place you know” \(T10, when asked: You eat out alone, and any place is fine\. Where do you go\?\)/);
+});
+
+test('the profile note leaves out a line whose answer has changed or is held back', () => {
+  const work = workWithProfile(); setAnswer(work, 'Q01', 'My mother asked me to begin.', NOW);
+  const note = profileNote(work, '2027-01-09'), live = work.profile.lines.filter((l) => l.state === 'live');
+  assert.ok(live[0].evidence.every((e) => e.from === 'Q01'));
+  assert.ok(!note.includes('(P1)')); assert.ok(!note.includes(live[0].evidence[0].quote)); assert.ok(note.includes('(P2)')); assert.match(note, /1 more line is left out/);
 });

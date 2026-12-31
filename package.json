@@ -1,6 +1,6 @@
 {
   "name": "digital-understudy",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Offline page that learns from your own answers how you choose, and tests its predictions blind.",
   "type": "module",
   "private": true,

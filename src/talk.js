@@ -61,11 +61,11 @@ ${PARTS.map((p) => `### ${p.en} / ${p.vi}\n\n${INTERVIEW.filter((q) => q.part ==
 export function readAnswers(text) {
   const said = clean(text);
   if (!said) throw new Problem('There is nothing here yet. Paste the whole reply.');
-  const lines = said.split('\n'), first = lines.findIndex((l) => /UNDERSTUDY ANSWERS/i.test(l));
+  const lines = said.split('\n'), first = lines.findIndex((l) => /UNDERSTUDY ANSWERS/i.test(l)), last = lines.findLastIndex((l) => /^[\s>*_]*END[\s*_.]*$/i.test(l));
   if (first < 0) throw new Problem('No answers were found in this text. They begin with the line UNDERSTUDY ANSWERS.');
+  if (last < first) throw new Problem('The last line, END, is missing. Copy the whole block once more.'); // without it, other text would pass as his words
   const found = [], faults = [];
-  for (const raw of lines.slice(first + 1)) {
-    if (/^[\s*_]*END[\s*_.]*$/i.test(raw)) break;
+  for (const raw of lines.slice(first + 1, last)) {
     if (/^\s*```/.test(raw)) continue;
     const line = raw.replace(/^\s*>\s?/, ''), m = /^[\s*_#-]*(Q\d\d)[*_\s]*[::][*_]*\s*(.*)$/i.exec(line);
     if (m) found.push({ id: m[1].toUpperCase(), text: m[2] }); else if (found.length) found.at(-1).text += `\n${line}`;

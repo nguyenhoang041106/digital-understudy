@@ -53,6 +53,9 @@ const MISTAKES = [
   ['a question named inside an answer starts a new one', 'talk.js', '[*_\\s]*[::][*_]*\\s*(.*)$/i.exec(line)', '[*_\\s]*[::]?[*_]*\\s*(.*)$/i.exec(line)'],
   ['a line of an answer from a chat is lost', 'talk.js', 'found.at(-1).text += `\\n${line}`', 'found.at(-1).text += ``'],
   ['Claude may tidy the answers of an interview', 'talk.js', 'Copy my words exactly as I wrote them', 'Copy my words'],
+  ['a line that says end cuts an answer off', 'talk.js', 'lines.findLastIndex', 'lines.findIndex'],
+  ['the closing words of a chat pass as his answer', 'talk.js', 'if (last < first) throw', 'if (false) throw'],
+  ['a line without its quote gets into the note', 'notes.js', 'lines = usableLines(work)', 'lines = liveLines(work)'],
   ['a test question repeats in both rounds', 'testset.js', null, null],
 ];
 const run = (cwd) => new Promise((done) => execFile('node', ['--test', 'tests/*.test.js'], { cwd }, (error) => done(Boolean(error))));

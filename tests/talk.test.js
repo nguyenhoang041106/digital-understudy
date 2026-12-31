@@ -43,6 +43,11 @@ test('a question that is mentioned inside an answer starts no new answer', () =>
   assert.deepEqual(readAnswers(reply('Q01: As I said in Q05, it was in my way.\nQ05 again, really.')), [{ id: 'Q01', text: 'As I said in Q05, it was in my way.\nQ05 again, really.' }]);
 });
 
+test('a line that says only end does not cut an answer off, and a block without END is refused', () => {
+  assert.deepEqual(readAnswers('UNDERSTUDY ANSWERS\nQ01: I worked until the\nend\nand then slept.\nQ02: b\nEND\nGood luck!'), [{ id: 'Q01', text: 'I worked until the\nend\nand then slept.' }, { id: 'Q02', text: 'b' }]);
+  assert.throws(() => readAnswers('UNDERSTUDY ANSWERS\nQ01: a\n\nPaste this into the page.'), /last line, END, is missing/);
+});
+
 test('text without answers, unknown questions and doubled ones are refused, and nothing is taken', () => {
   assert.throws(() => readAnswers('  '), /nothing here/i); assert.throws(() => readAnswers('Hello!'), /UNDERSTUDY ANSWERS/);
   assert.throws(() => readAnswers('Q01: without the first line'), /UNDERSTUDY ANSWERS/);

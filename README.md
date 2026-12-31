@@ -1,10 +1,10 @@
-# Digital Understudy, version 0.1.0
+# Digital Understudy, version 1.0.0
 
 One web page that learns from your own answers how you choose, lets a Claude chat predict what you would pick, and scores those predictions against what you really say. It works offline and nothing needs installing.
 
 It is for drafts and guesses. It never answers other people as you, and it never decides for you. It describes how you choose, with your own words as proof. It gives no personality types, no diagnoses and no judgements of character.
 
-This is the first of two stages. The skill for a normal Claude chat and a guide with pictures come in the second.
+`Guide.html` shows every step with pictures. This text is the short version.
 
 ## Start on Windows
 
@@ -14,12 +14,16 @@ This is the first of two stages. The skill for a normal Claude chat and a guide 
 
 ## The four steps
 
-1. **Interview.** 36 questions in 6 parts, in English or Vietnamese. Answer in either language or both. Skip any question, stop at any time and go on later. About ten answers are enough to begin.
+1. **Interview.** 36 questions in 6 parts, in English or Vietnamese. Answer in either language or both. Skip any question, stop at any time and go on later. About ten answers are enough to begin. If you would rather talk, the page gives you a request for a Claude chat that asks the open questions one by one, and takes the block of answers back.
 2. **Profile.** The page writes a request with your answers. You paste it into a Claude chat and paste the reply back. A line gets into the profile only if its quote stands word for word in the answer it names. Correct a line, strike it out, or add your own.
 3. **Blind test.** 40 test questions in two rounds of 20, none of them part of the interview or of the request for a profile. Claude predicts, the page seals the predictions, and only then you answer.
 4. **Result.** The score beside a simple guess and pure chance, in plain words. Then each wrong prediction is settled: a line gets another wording, is struck out, is added, or it was an exception.
 
 The page makes no predictions by itself. They come from the Claude chat that you paste the request into. There is no key and no account in the page, and the page cannot send anything.
+
+## The skill for a normal Claude chat
+
+`digital-understudy-skill.zip` can be uploaded to Claude as a skill. With your profile note attached to a chat, Claude then guesses what you would pick, with the line and quote behind it, or writes a draft for you to check. It can also hold the interview. It does not change the profile: corrections are made in the page, which checks the quotes. The guide has the steps for uploading and four questions to try it with. It was not tried in a separate Claude chat.
 
 ## What a result can tell
 
@@ -46,6 +50,8 @@ The page cannot open or change a vault. Three buttons save Markdown notes to you
 | File | What it is |
 |---|---|
 | `Digital Understudy.html` | The tool |
+| `Guide.html` | The guide with pictures |
+| `digital-understudy-skill.zip` | The skill, ready to upload to Claude. Do not unpack it |
 | `RESULT.md` | What was built, tested and not tested, and the choices made |
 | `examples/` | The made-up person: the saved file, every text that goes to Claude and comes back, and the three notes |
 | `test-report/` | What the tests and the made-up vaults showed |
@@ -54,7 +60,17 @@ The page cannot open or change a vault. Three buttons save Markdown notes to you
 
 In the example, the understudy got 11 of 19 right and the simple guess 8 of 19. The page's verdict: "The understudy was ahead, but it could be luck." The person, their answers and the predictions were all written by the author of this tool, so the example proves that the parts work together. It proves nothing about predicting a real person.
 
-## The two texts that come back from Claude
+## The three texts that come back from Claude
+
+Answers from an interview held in a chat. An answer can run over several lines:
+
+```
+UNDERSTUDY ANSWERS
+Q01: The wood was already lying in the hall.
+Q02: (skipped)
+END
+```
+
 
 A profile. FROM and QUOTE can repeat under one LINE:
 
@@ -83,9 +99,10 @@ In `Source code`, with Node 20 or newer:
 
 ```
 npm test                       the logic
-npm run build                  writes dist/Digital Understudy.html
+npm run build                  writes the page, the guide and the questions of the skill
 node tools/example.js          writes the example again
 node tests/browser.mjs         the page in a browser, needs Playwright
+node tools/pictures.mjs        takes the pictures of the guide, needs Playwright
 node tests/planted.mjs         plants mistakes and checks that the tests notice
 python3 tools/crosscheck.py    works out the score a second time in Python
 python3 tools/vault-check.py   puts the notes into made-up vaults with the vault test lab
