@@ -95,7 +95,7 @@ Text around these blocks and Markdown marks do no harm. If something is missing 
 
 ## Test and build
 
-In `Source code`, with Node 20 or newer:
+The repository holds the sources only. `npm run build` makes the page and the guide in `dist/`, and nothing has to be installed for that. In `Source code`, with Node 20 or newer:
 
 ```
 npm test                       the logic
