@@ -10,7 +10,7 @@ function beforeTest(w) {
   const n = nextRound(w), lines = usableLines(w).length;
   if (!n) return [card('No test questions are left', el('p', {}, 'Both rounds are done. A test question works only once, because corrections after a round may have learned from it.'))];
   return [card(`Blind test, round ${n}`, el('p', {}, 'Twenty small situations with three options each. A Claude chat predicts what you will pick. The predictions are sealed first, and only then you answer.'),
-    el('p', {}, 'The understudy has to beat a simple guess: what the author of the questions expected most people to say. If it does not, this page says so.'),
+    el('p', {}, 'The understudy has to beat a simple guess: what the author of the questions expected most people to say. If it does not, this page says so. Twenty questions rarely settle it, so expect “it could be luck” after one round, even if the understudy is good.'),
     lines ? el('p', {}, `The profile as it is now goes into the test: ${many(lines, 'line')}.`) : el('p', { class: 'warn' }, 'There is no profile to test yet. Make one first.'),
     lines ? button(`Start round ${n}`, () => act((x) => startRound(x, { now: now(), random: luckOf })), { class: 'main' }) : null)];
 }

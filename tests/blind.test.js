@@ -200,3 +200,11 @@ test('a quote from an earlier test carries its question, because an option alone
   startRound(work, { now: NOW, random: luck(4) });
   assert.match(predictionRequest(work), /in their words: “Do it alone”, when asked: You are offered help/);
 });
+
+test('a skipped question is not a wrong prediction and cannot be reviewed as one', () => {
+  const work = workWithRound(), r = work.rounds[0];
+  seal(work, readPredictions(replyFor(r), r), { now: NOW });
+  for (const q of r.questions) answerTest(work, q.id, q.id === 'T05' ? { skip: true } : { option: r.understudy.picks[q.id].option });
+  reveal(work, NOW);
+  assert.deepEqual(misses(r), []); assert.throws(() => review(work, 1, 'T05', { what: 'exception' }, NOW), /not predicted wrongly/);
+});
