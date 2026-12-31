@@ -2,7 +2,8 @@ import { INTERVIEW, PARTS } from '../src/interview.js';
 import { setAnswer, skipAnswer, useAnyway, usable, answered } from '../src/work.js';
 import { kindsText } from '../src/limits.js';
 import { many } from '../src/text.js';
-import { el, button, quiet, card, app, work, keep, now } from './ui.js';
+import { interviewRequest, readAnswers, takeAnswers } from '../src/talk.js';
+import { el, button, quiet, card, app, work, keep, now, act, handOver, pasteBox } from './ui.js';
 
 const openParts = new Set([PARTS[0].id]);
 
@@ -26,6 +27,21 @@ function questionRow(q, refresh) {
     el('div', { class: 'row-of' }, button('Skip', () => { if (area.value.trim() && !confirm('This deletes what you wrote here. Skip the question?')) return; area.value = ''; skipAnswer(work(), q.id, now()); keep(); show(); refresh(); }, { class: 'small', 'aria-label': `Skip ${q.id}` }), state));
 }
 
+function byChat() {
+  const take = (reply, problem) => {
+    let done;
+    if (!act((w) => { done = takeAnswers(w, readAnswers(reply), now()); }, problem)) return;
+    app.notice = `${done.added.length ? `${many(done.added.length, 'answer')} came in.` : 'No new answer came in.'}${done.skipped.length ? ` ${done.skipped.length} ${done.skipped.length === 1 ? 'was' : 'were'} skipped.` : ''}${done.kept.length ? ` Your own words for ${done.kept.join(', ')} are already here and stayed. To change them, write in the box below.` : ''}`;
+    app.render();
+  };
+  const open = INTERVIEW.filter((q) => !work().answers[q.id]).length;
+  return el('details', { class: 'group', id: 'by-chat', open: Boolean(app.notice) }, el('summary', {}, 'Hold the interview in a chat instead'), el('div', { class: 'body' },
+    app.notice ? el('p', { role: 'status', id: 'answers-in' }, app.notice) : null,
+    open ? [el('p', {}, 'Claude can ask you the open questions one by one. Copy the request into a new Claude chat, answer there, and bring the block from the end back here. Read it once before you add it: your words should stand there exactly as you wrote them.'), quiet('What you write in the chat is with Claude, like anything else you write there.'),
+      handOver('Copy the request for an interview', interviewRequest(work()), 'interview-request')] : quiet('Every question has an answer or was skipped, so there is nothing left to ask.'),
+    pasteBox('Paste the block with your answers here', 'Check and take over the answers', take, 'interview-reply')));
+}
+
 export function interviewView() {
   const w = work(), total = el('p', { id: 'progress', role: 'status' }), counts = new Map();
   const refresh = () => {
@@ -41,5 +57,5 @@ export function interviewView() {
   refresh();
   return [card('How you think', el('p', {}, 'Answer in your own words, in English or Vietnamese or both. Tell what you really did the last time, not what would be sensible. Two or three sentences are plenty. Skip whatever you like, stop whenever you like, and come back later.'),
     quiet('Health, family, relationships, exact amounts of money and other people’s private matters stay out. No question asks for them. If an answer seems to touch one, it is held back until you say otherwise. This works by word lists, so it can be wrong both ways.'),
-    el('div', { class: 'row-of' }, el('label', { for: 'language' }, 'Questions in'), language), total), parts];
+    el('div', { class: 'row-of' }, el('label', { for: 'language' }, 'Questions in'), language), total), byChat(), parts];
 }

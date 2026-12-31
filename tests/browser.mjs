@@ -60,6 +60,16 @@ await Promise.all([
     assert.ok((await text(page)).includes(INTERVIEW[0].vi)); assert.equal(await page.locator('#a-Q01').inputValue(), 'Because');
     await page.reload(); assert.ok((await text(page)).includes(INTERVIEW[0].vi)); await picture(page, 'vietnamese');
   }),
+  check('an interview held in a chat comes in, and nothing written before is replaced', async (page) => {
+    await page.locator('#a-Q01').fill('Written here first'); await page.locator('#a-Q02').focus();
+    await page.getByText('Hold the interview in a chat').click();
+    const request = await page.locator('#interview-request').inputValue(); assert.doesNotMatch(request, /^Q01: What/m); assert.match(request, /one question at a time/);
+    await page.locator('#interview-reply').fill('Hello'); await press(page, 'Check and take over the answers'); assert.match(await text(page), /No answers were found/);
+    await page.locator('#interview-reply').fill('```\nUNDERSTUDY ANSWERS\nQ01: Another story\nQ02: Vì mai có người đến.\n\nSo I had to.\nQ03: (skipped)\nQ04: My mother chose it.\nEND\n```'); await press(page, 'Check and take over the answers');
+    assert.match(await page.locator('#answers-in').innerText(), /2 answers came in\. 1 was skipped\. Your own words for Q01 are already here and stayed/);
+    assert.equal(await page.locator('#a-Q01').inputValue(), 'Written here first'); assert.equal(await page.locator('#a-Q02').inputValue(), 'Vì mai có người đến.\n\nSo I had to.'); assert.match(await page.locator('#q-Q04').innerText(), /Held back.*family/s);
+    await page.reload(); assert.equal((await kept(page)).answers.Q02.text, 'Vì mai có người đến.\n\nSo I had to.'); assert.equal((await kept(page)).answers.Q03.skipped, true);
+  }),
   check('an answer about the family is held back until it is allowed', async (page) => {
     await page.locator('#a-Q01').fill('Mẹ tôi muốn vậy nên tôi bắt đầu'); await page.locator('#a-Q02').fill('Someone was coming that day');
     await page.locator('#a-Q03').focus(); assert.match(await page.locator('#q-Q01').innerText(), /Held back.*family.*mẹ/s);
