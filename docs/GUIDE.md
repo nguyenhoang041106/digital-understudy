@@ -8,7 +8,7 @@ You need the page `Digital Understudy.html`, a Claude chat, and time for one of 
 
 Double-click the page. It opens in Edge or Chrome and works offline. Press **See the example**. Everything in it belongs to a made-up person, and nothing you press there is kept. **Back to my own** leaves it.
 
-The example shows the first 20 test questions. That does no harm to the test, but if you want to meet them fresh, look at the pictures here instead.
+The example shows the first 20 test questions. Claude gets nothing from that, but if you want to meet them fresh, look at the pictures here instead.
 
 ## 2. The interview
 
@@ -90,8 +90,8 @@ If a reply does something else, keep the page and leave the skill out.
 
 | What you see | What to do |
 |---|---|
-| "No answers were found", "No predictions were found" | Copy the whole reply, with its first line in capital letters |
+| "No answers were found", "No line was found", "The first line is missing" | Copy the whole reply once more, from its first line to `END` |
 | Lines are refused | Paste the request for repairs into the same chat |
 | "This page is open twice" | Close one of the two, then press **Use the newer state** |
 | Your answers are gone | You are in another browser, or its data was deleted. Press **Open a file** and choose your saved file |
-| The seal does not match | The predictions were changed after sealing. This round has no result. The next round is not touched |
+| "The predictions were changed after they were sealed" | This round has no result. Take the next one |

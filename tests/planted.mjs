@@ -45,6 +45,14 @@ const MISTAKES = [
   ['a damaged file is opened', 'work.js', 'if (!fine) throw', 'if (false) throw'],
   ['a file of a newer version is opened', 'work.js', 'w.version > FORMAT_VERSION', 'false'],
   ['mẹ is not seen as family', 'limits.js', "+ 'mẹ|bố", "+ 'bố"],
+  ['an interview from a chat writes over an answer', 'talk.js', 'else if (!old?.text)', 'else if (true)'],
+  ['an answer that was kept is not reported', 'talk.js', 'done.kept.push(f.id)', 'done.kept'],
+  ['a skip from a chat deletes an answer', 'talk.js', 'if (!old) { skipAnswer', 'if (true) { skipAnswer'],
+  ['the request for an interview asks everything again', 'talk.js', 'INTERVIEW.filter((q) => !work.answers[q.id])', 'INTERVIEW.filter(() => true)'],
+  ['a doubled answer from a chat is taken', 'talk.js', 'found.findIndex((g) => g.id === f.id) < k', 'false'],
+  ['a question named inside an answer starts a new one', 'talk.js', '[*_\\s]*[::][*_]*\\s*(.*)$/i.exec(line)', '[*_\\s]*[::]?[*_]*\\s*(.*)$/i.exec(line)'],
+  ['a line of an answer from a chat is lost', 'talk.js', 'found.at(-1).text += `\\n${line}`', 'found.at(-1).text += ``'],
+  ['Claude may tidy the answers of an interview', 'talk.js', 'Copy my words exactly as I wrote them', 'Copy my words'],
   ['a test question repeats in both rounds', 'testset.js', null, null],
 ];
 const run = (cwd) => new Promise((done) => execFile('node', ['--test', 'tests/*.test.js'], { cwd }, (error) => done(Boolean(error))));
@@ -54,7 +62,7 @@ let missed = 0, next = 0, noticed = 0;
 async function worker() {
   while (next < MISTAKES.length) {
     const [name, file, from, to] = MISTAKES[next++], copy = mkdtempSync(join(tmpdir(), 'planted-'));
-    for (const part of ['src', 'tests', 'package.json', 'examples', 'tools', 'page']) cpSync(join(root, part), join(copy, part), { recursive: true });
+    for (const part of ['src', 'tests', 'package.json', 'examples', 'tools', 'page', 'docs', 'skill', 'README.md', 'RESULT.md', 'upgrade-rules.json']) cpSync(join(root, part), join(copy, part), { recursive: true });
     const path = join(copy, 'src', file), old = readFileSync(path, 'utf8');
     const changed = from === null ? old.replace(/'T21'/, "'T01'").replace(/\bT21\b/, 'T01') : old.replace(from, () => to);
     if (changed === old) { console.log(`LOOK the place for this mistake was not found: ${name}`); missed++; continue; }

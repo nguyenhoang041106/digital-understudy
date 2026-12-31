@@ -1,4 +1,4 @@
-"""Packs the built page, the read-me, the result, the examples, the test reports and the committed sources into a ZIP.
+"""Packs the built page, the guide, the skill, the read-me, the result, the examples, the test reports and the committed sources into a ZIP.
 
 Usage: python3 tools/pack.py <folder for the ZIP> <folder with the test reports>
 """
@@ -17,6 +17,12 @@ target = pathlib.Path(sys.argv[1]) / f"digital-understudy-{version}.zip"
 source = zipfile.ZipFile(io.BytesIO(git("archive", "--format=zip", "HEAD")))
 with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as out:
     out.write(root / "dist/Digital Understudy.html", f"{top}/Digital Understudy.html")
+    out.write(root / "dist/Guide.html", f"{top}/Guide.html")
+    skill = io.BytesIO()
+    with zipfile.ZipFile(skill, "w", zipfile.ZIP_DEFLATED) as s: # the form Claude accepts: one folder with the name of the skill
+        for f in sorted((root / "skill").rglob("*")):
+            if f.is_file(): s.write(f, f.relative_to(root / "skill").as_posix())
+    out.writestr(f"{top}/digital-understudy-skill.zip", skill.getvalue())
     for name, inside in {"README.md": "README.md", "RESULT.md": "RESULT.md", "LICENSE.txt": "LICENSE", "upgrade-rules.json": "upgrade-rules.json"}.items():
         out.write(root / inside, f"{top}/{name}")
     for folder, files in (("examples", root / "examples"), ("test-report", reports)):
