@@ -1,0 +1,98 @@
+// The test questions. They stay apart from the interview: nothing in here ever goes into a profile request.
+// `usual` is the simple guess: the answer the author expected most people to pick, fixed before anybody answered.
+// It is an opinion, not a survey.
+const t = (id, round, part, usual, en, vi, ...options) => ({ id, round, part, usual, en, vi, options: options.map(([a, b]) => ({ en: a, vi: b })) });
+
+export const TESTSET = [
+  t('T01', 1, 'start', 0, 'A Saturday morning is free, and you have an idea for something new to make. What do you do?', 'Sáng thứ Bảy rảnh, và bạn có ý tưởng làm một thứ mới. Bạn làm gì?',
+    ['Begin right away and see where it goes', 'Bắt tay vào làm luôn, đến đâu hay đến đó'], ['First write down what it should become', 'Trước hết ghi ra nó sẽ thành cái gì'], ['Put it on a list and go on with something already begun', 'Ghi vào danh sách rồi làm tiếp việc đang dở']),
+  t('T02', 1, 'start', 1, 'A piece of work is good enough to hand in. Two hours are left. What do you do?', 'Bài làm đã đủ tốt để nộp. Còn hai tiếng nữa. Bạn làm gì?',
+    ['Hand it in now', 'Nộp luôn'], ['Use the two hours to improve it', 'Dùng hai tiếng đó để làm tốt hơn'], ['Show it to someone first', 'Đưa cho ai đó xem trước']),
+  t('T03', 1, 'start', 2, 'You have followed a series of lessons for a month, and it has become dull. What do you do?', 'Bạn theo một chuỗi bài học được một tháng và thấy chán. Bạn làm gì?',
+    ['Finish it, because you began it', 'Học cho hết vì đã bắt đầu'], ['Skip to the parts you need', 'Nhảy đến những phần mình cần'], ['Stop and look for something better', 'Dừng lại và tìm thứ hay hơn']),
+  t('T04', 1, 'start', 0, 'Two small tasks and one large one are waiting, all without a date. Which comes first?', 'Có hai việc nhỏ và một việc lớn đang chờ, đều không có hạn. Bạn làm gì trước?',
+    ['The small ones', 'Hai việc nhỏ'], ['The large one', 'Việc lớn'], ['Whichever you feel like', 'Việc nào thấy hứng thì làm']),
+
+  t('T05', 1, 'time', 1, 'Friends plan a trip in three days. Your calendar is free, but you had meant to work. What do you do?', 'Bạn bè rủ đi chơi sau ba ngày nữa. Lịch của bạn trống, nhưng bạn đã định làm việc. Bạn làm gì?',
+    ['Go, and move the work', 'Đi, và dời việc lại'], ['Go only if the work is done before', 'Chỉ đi nếu làm xong việc trước'], ['Stay, and suggest another date', 'Ở nhà, và đề nghị ngày khác']),
+  t('T06', 1, 'time', 1, 'You have to be across town at nine. When do you really arrive?', 'Bạn phải có mặt ở đầu kia thành phố lúc chín giờ. Thực tế bạn đến lúc nào?',
+    ['Well before nine', 'Sớm hơn chín giờ khá nhiều'], ['Just in time', 'Vừa kịp giờ'], ['Often a few minutes late', 'Thường trễ vài phút']),
+  t('T07', 1, 'time', 1, "It is late, you are tired, and one thing is left on today's list. What do you do?", 'Đã khuya, bạn mệt, và danh sách hôm nay còn một việc. Bạn làm gì?',
+    ['Do it anyway', 'Vẫn làm cho xong'], ['Move it to tomorrow', 'Để sang ngày mai'], ['Do only the part that cannot wait', 'Chỉ làm phần không thể chờ']),
+
+  t('T08', 1, 'buy', 2, 'You need headphones. The shop has a pair that would do, and there may be better ones online. What do you do?', 'Bạn cần tai nghe. Cửa hàng có một chiếc dùng được, trên mạng có thể có chiếc tốt hơn. Bạn làm gì?',
+    ['Take the pair in the shop', 'Mua luôn chiếc ở cửa hàng'], ['Go home and compare properly', 'Về nhà so sánh kỹ'], ['Look up reviews right there, then decide', 'Tra đánh giá ngay tại chỗ rồi quyết định']),
+  t('T09', 1, 'buy', 2, 'A subscription you hardly use renews next week. What do you do?', 'Một gói đăng ký bạn hầu như không dùng sẽ gia hạn tuần sau. Bạn làm gì?',
+    ['Cancel it today', 'Hủy ngay hôm nay'], ['Keep it one more period on purpose', 'Chủ động giữ thêm một kỳ nữa'], ['Mean to decide later', 'Định bụng để sau rồi tính']),
+  t('T10', 1, 'buy', 0, 'You eat out alone, and any place is fine. Where do you go?', 'Bạn đi ăn ngoài một mình, quán nào cũng được. Bạn đến đâu?',
+    ['A place you know', 'Quán quen'], ['A new place with good reviews', 'Quán mới có đánh giá tốt'], ['The nearest one', 'Quán gần nhất']),
+
+  t('T11', 1, 'learn', 0, 'A new device arrives. What do you do first?', 'Một thiết bị mới được giao đến. Bạn làm gì đầu tiên?',
+    ['Switch it on and try', 'Bật lên và thử'], ['Read the short guide', 'Đọc hướng dẫn nhanh'], ['Watch a video about it', 'Xem video về nó']),
+  t('T12', 1, 'learn', 2, 'A program shows an error you have never seen. What is your first step?', 'Một chương trình báo lỗi bạn chưa từng gặp. Bước đầu tiên của bạn là gì?',
+    ['Undo the last change and go step by step', 'Hoàn tác thay đổi cuối rồi đi từng bước'], ['Read the message closely and think', 'Đọc kỹ thông báo và suy nghĩ'], ['Search for it, or ask an AI', 'Tìm trên mạng hoặc hỏi AI']),
+  t('T13', 1, 'learn', 1, 'Two sources disagree about a fact you need. What do you do?', 'Hai nguồn nói khác nhau về một thông tin bạn cần. Bạn làm gì?',
+    ['Take the better known one', 'Tin nguồn nổi tiếng hơn'], ['Look for a third', 'Tìm nguồn thứ ba'], ['Find out where the figure first came from', 'Tìm xem con số ban đầu từ đâu ra']),
+
+  t('T14', 1, 'others', 2, 'A group has to pick a topic, and nobody says anything. What do you do?', 'Nhóm phải chọn đề tài mà không ai nói gì. Bạn làm gì?',
+    ['Propose one', 'Đề xuất một đề tài'], ['Ask each person what they would like', 'Hỏi từng người muốn gì'], ['Wait a little longer', 'Đợi thêm một chút']),
+  t('T15', 1, 'others', 2, 'Someone asks whether their work is all right. It has one large fault and several small ones. What do you say?', 'Có người hỏi bài của họ ổn chưa. Bài có một lỗi lớn và vài lỗi nhỏ. Bạn nói gì?',
+    ['Only the large fault', 'Chỉ nói lỗi lớn'], ['Everything, as a list', 'Nói hết, thành danh sách'], ['First what is good, then the large fault', 'Nói điểm tốt trước, rồi đến lỗi lớn']),
+  t('T16', 1, 'others', 0, 'You are offered help with something you could also do alone, only more slowly. What do you do?', 'Có người đề nghị giúp một việc bạn tự làm được, chỉ là chậm hơn. Bạn làm gì?',
+    ['Accept', 'Nhận lời'], ['Do it alone', 'Tự làm'], ['Accept help with one part', 'Nhờ giúp một phần']),
+  t('T17', 1, 'others', 2, 'A group decides something you find wrong, but not serious. What do you do?', 'Nhóm quyết định một điều bạn thấy không đúng nhưng không nghiêm trọng. Bạn làm gì?',
+    ['Say so at once', 'Nói ngay lúc đó'], ['Tell one person afterwards', 'Sau đó nói riêng với một người'], ['Go along with it', 'Theo ý nhóm']),
+
+  t('T18', 1, 'risk', 1, 'You are offered a role you have never had. What do you say?', 'Bạn được mời đảm nhận một vai trò chưa từng làm. Bạn trả lời sao?',
+    ['Yes, and learn on the way', 'Nhận, rồi vừa làm vừa học'], ['Ask for time to think', 'Xin thời gian suy nghĩ'], ['Not now, perhaps later', 'Chưa phải lúc này, có thể sau']),
+  t('T19', 1, 'risk', 1, 'You find a small mistake in work you have already handed in. Nobody has noticed. What do you do?', 'Bạn phát hiện một lỗi nhỏ trong bài đã nộp. Chưa ai để ý. Bạn làm gì?',
+    ['Report it at once', 'Báo ngay'], ['Leave it, and do better next time', 'Để vậy, lần sau làm tốt hơn'], ['Find out first whether it affects anyone', 'Xem trước nó có ảnh hưởng đến ai không']),
+  t('T20', 1, 'risk', 1, 'There may be a better way to do something you do every week. What do you do?', 'Có thể có cách tốt hơn để làm một việc bạn làm mỗi tuần. Bạn làm gì?',
+    ['Change over completely', 'Chuyển hẳn sang cách mới'], ['Try it once on something small', 'Thử một lần với việc nhỏ'], ['Wait until others have tried it', 'Đợi người khác thử trước']),
+
+  t('T21', 2, 'start', 2, "You are offered someone else's unfinished project. What do you do?", 'Bạn được giao lại một dự án dở dang của người khác. Bạn làm gì?',
+    ['Go on from where it stopped', 'Làm tiếp từ chỗ đang dừng'], ['Begin again in your own way', 'Làm lại từ đầu theo cách của mình'], ['Take it only if it is clear what is left', 'Chỉ nhận nếu biết rõ còn lại những gì']),
+  t('T22', 2, 'start', 0, 'You have a whole day for a task that needs half of it. When do you do it?', 'Bạn có cả ngày cho một việc chỉ cần nửa ngày. Bạn làm lúc nào?',
+    ['In the morning, to be free afterwards', 'Buổi sáng, để sau đó được rảnh'], ['Spread over the day', 'Rải ra cả ngày'], ['Later, when time gets short', 'Muộn hơn, khi sắp hết giờ']),
+  t('T23', 2, 'start', 1, 'While working you notice something else that needs fixing. What do you do?', 'Đang làm việc, bạn thấy một thứ khác cần sửa. Bạn làm gì?',
+    ['Fix it straight away', 'Sửa ngay'], ['Note it down and go on', 'Ghi lại rồi làm tiếp'], ['Ignore it unless it gets in the way', 'Bỏ qua trừ khi nó gây cản trở']),
+  t('T24', 2, 'start', 2, 'Halfway through you see a better approach. Starting again costs a day. What do you do?', 'Làm được nửa chừng bạn thấy có cách tốt hơn. Làm lại mất một ngày. Bạn làm gì?',
+    ['Start again', 'Làm lại từ đầu'], ['Finish it the old way', 'Làm cho xong theo cách cũ'], ['Change only the parts where it helps most', 'Chỉ đổi những phần có lợi nhất']),
+
+  t('T25', 2, 'time', 1, 'On Wednesday your plan for the week no longer fits. What do you do?', 'Đến thứ Tư, kế hoạch tuần của bạn không còn phù hợp. Bạn làm gì?',
+    ['Write a new plan', 'Viết kế hoạch mới'], ['Cross out what matters less and go on', 'Gạch bớt việc ít quan trọng rồi làm tiếp'], ['Put it aside and go by feel', 'Bỏ kế hoạch qua một bên, làm theo cảm giác']),
+  t('T26', 2, 'time', 0, 'Two pleasant things are on the same evening. Which do you choose?', 'Hai cuộc hẹn vui rơi vào cùng một buổi tối. Bạn chọn cái nào?',
+    ['The one that you agreed to first', 'Cái bạn nhận lời trước'], ['The one that is rarer', 'Cái hiếm có hơn'], ['A short time at each', 'Mỗi nơi ghé một lúc']),
+  t('T27', 2, 'time', 1, 'You have to wait for forty minutes. How do you spend them?', 'Bạn phải chờ bốn mươi phút. Bạn dùng thời gian đó thế nào?',
+    ['Get a small task done', 'Làm xong một việc nhỏ'], ['Read or watch something for fun', 'Đọc hoặc xem gì đó cho vui'], ['Do nothing in particular', 'Không làm gì đặc biệt']),
+
+  t('T28', 2, 'buy', 1, 'The simpler version lacks one function that you might need some day. What do you do?', 'Bản đơn giản thiếu một chức năng có thể một ngày nào đó bạn cần. Bạn làm gì?',
+    ['Take the simpler one', 'Lấy bản đơn giản'], ['Take the full one', 'Lấy bản đầy đủ'], ['Wait until you know whether you need it', 'Đợi đến khi biết mình có cần không']),
+  t('T29', 2, 'buy', 0, 'Something you ordered arrives with a small scratch, but it works. What do you do?', 'Món bạn đặt được giao đến với một vết xước nhỏ, nhưng vẫn dùng tốt. Bạn làm gì?',
+    ['Keep it and say nothing', 'Giữ và không nói gì'], ['Keep it, but tell the seller', 'Giữ, nhưng báo cho người bán'], ['Send it back', 'Gửi trả lại']),
+  t('T30', 2, 'buy', 1, 'You have to choose one of thirty similar things. How do you do it?', 'Bạn phải chọn một trong ba mươi món tương tự. Bạn chọn thế nào?',
+    ['Set two conditions and take the first that meets them', 'Đặt hai điều kiện, lấy món đầu tiên đáp ứng'], ['Narrow it to three and compare those', 'Rút xuống còn ba rồi so sánh'], ['Take what most people take', 'Lấy món nhiều người chọn']),
+
+  t('T31', 2, 'learn', 1, 'You want to learn something new. There is a good course, and plenty of free material. How do you begin?', 'Bạn muốn học một thứ mới. Có một khóa học tốt và nhiều tài liệu miễn phí. Bạn bắt đầu thế nào?',
+    ['With the course', 'Với khóa học'], ['With the free material', 'Với tài liệu miễn phí'], ['With a small project, looking things up as needed', 'Với một dự án nhỏ, cần gì tra nấy']),
+  t('T32', 2, 'learn', 0, 'After an hour a problem is still not solved. What do you do?', 'Sau một tiếng, vấn đề vẫn chưa giải được. Bạn làm gì?',
+    ['Keep going', 'Làm tiếp'], ['Take a break and come back', 'Nghỉ rồi quay lại'], ['Ask someone', 'Hỏi ai đó']),
+  t('T33', 2, 'learn', 2, 'You get a long text and need one answer from it. What do you do?', 'Bạn nhận một văn bản dài và chỉ cần một câu trả lời trong đó. Bạn làm gì?',
+    ['Search for a word', 'Tìm theo từ khóa'], ['Skim all of it', 'Đọc lướt toàn bộ'], ['Let an AI find it', 'Để AI tìm']),
+
+  t('T34', 2, 'others', 0, 'Shared work is divided up, and you may choose first. Which part do you take?', 'Khi chia việc chung, bạn được chọn trước. Bạn nhận phần nào?',
+    ['The one you do best', 'Phần bạn làm giỏi nhất'], ['The one nobody wants', 'Phần không ai muốn'], ['The one you learn most from', 'Phần bạn học được nhiều nhất']),
+  t('T35', 2, 'others', 0, 'You do not understand a comment on your work. What do you do?', 'Bạn không hiểu một góp ý về bài của mình. Bạn làm gì?',
+    ['Ask what is meant', 'Hỏi lại ý là gì'], ['Think about it first, and ask only if needed', 'Tự nghĩ trước, cần thì mới hỏi'], ['Change what you believe is meant', 'Sửa theo ý mình đoán']),
+  t('T36', 2, 'others', 1, 'Someone asks you to check something tonight. It would take an hour that you had planned otherwise. What do you do?', 'Có người nhờ bạn xem giúp một thứ tối nay. Việc đó mất một tiếng bạn đã dành cho việc khác. Bạn làm gì?',
+    ['Do it tonight', 'Làm luôn tối nay'], ['Offer tomorrow', 'Hẹn sang ngày mai'], ['Look at it for ten minutes only', 'Chỉ xem mười phút']),
+  t('T37', 2, 'others', 1, 'Two people argue about a fact and ask you. What do you do?', 'Hai người tranh luận về một sự thật và hỏi bạn. Bạn làm gì?',
+    ['Say who you think is right', 'Nói bạn nghĩ ai đúng'], ['Look it up', 'Tra cứu'], ['Stay out of it', 'Đứng ngoài']),
+
+  t('T38', 2, 'risk', 2, 'An offer is valid today only. You are interested, but not sure. What do you do?', 'Một lời mời chỉ có hiệu lực hôm nay. Bạn quan tâm nhưng chưa chắc. Bạn làm gì?',
+    ['Take it', 'Nhận'], ['Ask for more time', 'Xin thêm thời gian'], ['Let it go', 'Bỏ qua']),
+  t('T39', 2, 'risk', 2, 'You have worked on something for months, and the results are poor. What do you do?', 'Bạn đã làm một việc nhiều tháng mà kết quả kém. Bạn làm gì?',
+    ['Set a last date and decide then', 'Đặt một hạn cuối rồi quyết định'], ['Stop now', 'Dừng ngay'], ['Go on, because such things take time', 'Làm tiếp, vì những việc như vậy cần thời gian']),
+  t('T40', 2, 'risk', 0, 'You may choose how to show your work. What do you take?', 'Bạn được chọn cách trình bày công việc của mình. Bạn chọn gì?',
+    ['A small group that you know', 'Trước một nhóm nhỏ quen biết'], ['A large room of strangers', 'Trước một phòng đông người lạ'], ['In writing', 'Bằng văn bản']),
+];
