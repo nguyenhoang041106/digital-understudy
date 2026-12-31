@@ -186,3 +186,17 @@ test('an answer in own words that touches a private subject does not get into th
   review(work, 1, 'T10', { what: 'new', text: 'Does not eat out alone.' }, NOW); review(work, 1, 'T11', { what: 'new', text: 'Leaves new things in the box.' }, NOW);
   assert.doesNotMatch(JSON.stringify(work.profile), /mother/); assert.equal(work.profile.lines.at(-1).evidence[0].quote, 'none of the three options');
 });
+
+test('a line changed after a wrong prediction also quotes the answer that changed it', () => {
+  const work = sealed(() => 0); finish(work, (id) => (id === 'T03' ? 1 : 0));
+  review(work, 1, 'T03', { what: 'line', id: 'P1', text: 'Begins when the material is in the way.' }, NOW);
+  assert.deepEqual(work.profile.lines[0].evidence.at(-1), { from: 'T03', quote: 'Skip to the parts you need' }); assert.equal(work.profile.lines[0].evidence.length, 2);
+  review(work, 1, 'T03', { what: 'line', id: 'P1', text: 'Begins when the material lies in the way.' }, NOW); assert.equal(work.profile.lines[0].evidence.length, 2, 'not twice');
+});
+
+test('a quote from an earlier test carries its question, because an option alone says little', () => {
+  const work = sealed(() => 0); finish(work, (id) => (id === 'T16' ? 1 : 0));
+  review(work, 1, 'T16', { what: 'new', text: 'Does things alone if that is possible.' }, NOW);
+  startRound(work, { now: NOW, random: luck(4) });
+  assert.match(predictionRequest(work), /in their words: “Do it alone”, when asked: You are offered help/);
+});

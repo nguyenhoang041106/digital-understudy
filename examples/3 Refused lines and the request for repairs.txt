@@ -1,0 +1,18 @@
+A program checked your profile and refused these lines:
+
+- Is a perfectionist about numbers.
+  Refused because “perfectionist” labels the person instead of describing a choice.
+- Prefers advice from people she knows.
+  Refused because the quote is not in the answer to Q13, word for word.
+
+Give a repaired version of each of them only where a true quote carries it, and leave out the others. Same form as before:
+
+UNDERSTUDY PROFILE
+LINE: one sentence about how this person chooses
+FROM: Q07
+QUOTE: the words of that answer, copied exactly
+
+LINE: the next one
+FROM: Q12
+QUOTE: ...
+END

@@ -1,0 +1,144 @@
+This is a blind test with 20 questions, each with three options. The person who will answer them is described by the profile below. Predict what this person will pick, not what would be best.
+
+Rules
+- Use only what stands in this message. Do not use memory, earlier chats, files or the web.
+- Predict every question. For each one give the code of one option, how sure you are in percent (34% is a pure guess among three), and name the lines of the profile that led you there, or put a dash if none did and it is a guess.
+- The person carries your reply to a program and must not learn what you predicted. So do not repeat an option or say anything about it in words. No reasons, no summary, only the lines below.
+- This is a test of a profile. It is not an answer in this person's name, and nothing is decided by it.
+
+Reply in exactly this form, one line for each question:
+
+UNDERSTUDY PREDICTIONS R1-A3DD
+T01 code 70% P1
+T02 code 34% -
+END
+
+The profile
+
+P1: Begins a job when what it needs is already lying there, and puts it off when it is not.
+    in their words: “The empty jars had been standing next to them since Monday, so I only had to begin”
+P2: Finishes a postponed job in one go once another person has a date for it.
+    in their words: “làm trong một buổi vì kiểm toán viên hẹn đến sáng thứ Năm”
+P3: Clears the small tasks first and takes the large one afterwards.
+    in their words: “Tôi làm hết mấy việc nhỏ trước cho trống đầu”
+P4: Stops working on something as soon as it is correct, even if it does not look nice.
+    in their words: “số đúng nên tôi gửi luôn”
+P5: Starts early and leaves a margin before a date.
+    in their words: “the rest three days before the date”
+    in their words: “I do not like to run for things”
+P6: Keeps what was promised to others and drops what was only planned for herself.
+    in their words: “Việc đã hẹn với người khác thì tôi giữ”
+P7: Reads the instructions to the end before trying anything.
+    in their words: “Tôi đọc hết tờ hướng dẫn trước”
+P8: Checks a doubtful figure at its source instead of asking for another opinion.
+    in their words: “I go back to the paper it came from”
+P9: Changes a working tool only after others have used the new one for a while.
+    in their words: “I kept the old one until the shop next door had worked with the new one for six months”
+P10: Asks for time to look into it before saying yes to something new.
+    in their words: “I asked for a week to look at their folders before I said yes”
+P11: Reports her own mistake at once, together with the correction.
+    in their words: “Tôi báo ngay, kèm con số đúng”
+P12: Buys what somebody has used for a long time, after a short comparison.
+    in their words: “I compared three”
+
+The questions
+
+T01  A Saturday morning is free, and you have an idea for something new to make. What do you do?
+  G5  Put it on a list and go on with something already begun
+  F3  First write down what it should become
+  A8  Begin right away and see where it goes
+
+T02  A piece of work is good enough to hand in. Two hours are left. What do you do?
+  H6  Hand it in now
+  B5  Use the two hours to improve it
+  F7  Show it to someone first
+
+T03  You have followed a series of lessons for a month, and it has become dull. What do you do?
+  G6  Skip to the parts you need
+  G3  Finish it, because you began it
+  N7  Stop and look for something better
+
+T04  Two small tasks and one large one are waiting, all without a date. Which comes first?
+  G4  The small ones
+  Z6  The large one
+  Z3  Whichever you feel like
+
+T05  Friends plan a trip in three days. Your calendar is free, but you had meant to work. What do you do?
+  M5  Go, and move the work
+  D3  Go only if the work is done before
+  D9  Stay, and suggest another date
+
+T06  You have to be across town at nine. When do you really arrive?
+  B2  Just in time
+  S5  Well before nine
+  A7  Often a few minutes late
+
+T07  It is late, you are tired, and one thing is left on today's list. What do you do?
+  F9  Move it to tomorrow
+  F2  Do it anyway
+  W4  Do only the part that cannot wait
+
+T08  You need headphones. The shop has a pair that would do, and there may be better ones online. What do you do?
+  W7  Look up reviews right there, then decide
+  Y6  Go home and compare properly
+  C9  Take the pair in the shop
+
+T09  A subscription you hardly use renews next week. What do you do?
+  N3  Mean to decide later
+  J3  Cancel it today
+  X9  Keep it one more period on purpose
+
+T10  You eat out alone, and any place is fine. Where do you go?
+  E5  A place you know
+  E3  A new place with good reviews
+  M7  The nearest one
+
+T11  A new device arrives. What do you do first?
+  V2  Watch a video about it
+  W8  Read the short guide
+  S7  Switch it on and try
+
+T12  A program shows an error you have never seen. What is your first step?
+  B6  Search for it, or ask an AI
+  C6  Undo the last change and go step by step
+  C2  Read the message closely and think
+
+T13  Two sources disagree about a fact you need. What do you do?
+  D2  Find out where the figure first came from
+  X4  Take the better known one
+  M2  Look for a third
+
+T14  A group has to pick a topic, and nobody says anything. What do you do?
+  K8  Propose one
+  M6  Wait a little longer
+  N5  Ask each person what they would like
+
+T15  Someone asks whether their work is all right. It has one large fault and several small ones. What do you say?
+  K5  Only the large fault
+  H7  First what is good, then the large fault
+  X2  Everything, as a list
+
+T16  You are offered help with something you could also do alone, only more slowly. What do you do?
+  K4  Accept help with one part
+  C5  Do it alone
+  U8  Accept
+
+T17  A group decides something you find wrong, but not serious. What do you do?
+  A4  Tell one person afterwards
+  Z5  Go along with it
+  A5  Say so at once
+
+T18  You are offered a role you have never had. What do you say?
+  F4  Ask for time to think
+  W5  Not now, perhaps later
+  X7  Yes, and learn on the way
+
+T19  You find a small mistake in work you have already handed in. Nobody has noticed. What do you do?
+  Z8  Leave it, and do better next time
+  B3  Find out first whether it affects anyone
+  M4  Report it at once
+
+T20  There may be a better way to do something you do every week. What do you do?
+  E8  Try it once on something small
+  J2  Change over completely
+  Y9  Wait until others have tried it

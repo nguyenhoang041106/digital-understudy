@@ -47,3 +47,8 @@ test('text from an answer cannot become a link, a tag, code or a property', () =
   }
   assert.equal(safe('Tiếng Việt, rất ổn.'), 'Tiếng Việt, rất ổn.');
 });
+
+test('a quote from a test question is shown with that question', () => {
+  const work = workWithProfile(); addOwnLine(work, 'Takes the known place when alone.', { from: 'T10', quote: 'A place you know' }, NOW);
+  assert.match(profileNote(work, '2026-12-31'), /“A place you know” \(T10, when asked: You eat out alone, and any place is fine\. Where do you go\?\)/);
+});

@@ -1,0 +1,59 @@
+UNDERSTUDY PROFILE
+LINE: Begins a job when what it needs is already lying there, and puts it off when it is not.
+FROM: Q01
+QUOTE: The empty jars had been standing next to them since Monday, so I only had to begin
+
+LINE: Finishes a postponed job in one go once another person has a date for it.
+FROM: Q02
+QUOTE: làm trong một buổi vì kiểm toán viên hẹn đến sáng thứ Năm
+
+LINE: Clears the small tasks first and takes the large one afterwards.
+FROM: Q03
+QUOTE: Tôi làm hết mấy việc nhỏ trước cho trống đầu
+
+LINE: Stops working on something as soon as it is correct, even if it does not look nice.
+FROM: Q05
+QUOTE: số đúng nên tôi gửi luôn
+
+LINE: Starts early and leaves a margin before a date.
+FROM: Q08
+QUOTE: the rest three days before the date
+FROM: Q08
+QUOTE: I do not like to run for things
+
+LINE: Keeps what was promised to others and drops what was only planned for herself.
+FROM: Q09
+QUOTE: Việc đã hẹn với người khác thì tôi giữ
+
+LINE: Reads the instructions to the end before trying anything.
+FROM: Q19
+QUOTE: Tôi đọc hết tờ hướng dẫn trước
+
+LINE: Checks a doubtful figure at its source instead of asking for another opinion.
+FROM: Q22
+QUOTE: I go back to the paper it came from
+
+LINE: Changes a working tool only after others have used the new one for a while.
+FROM: Q24
+QUOTE: I kept the old one until the shop next door had worked with the new one for six months
+
+LINE: Asks for time to look into it before saying yes to something new.
+FROM: Q31
+QUOTE: I asked for a week to look at their folders before I said yes
+
+LINE: Reports her own mistake at once, together with the correction.
+FROM: Q33
+QUOTE: Tôi báo ngay, kèm con số đúng
+
+LINE: Compares many offers for a long time before buying.
+FROM: Q13
+QUOTE: I compared three
+
+LINE: Is a perfectionist about numbers.
+FROM: Q05
+QUOTE: Khi hai cột khớp nhau thì tôi dừng
+
+LINE: Prefers advice from people she knows.
+FROM: Q13
+QUOTE: I always trust the people I know
+END

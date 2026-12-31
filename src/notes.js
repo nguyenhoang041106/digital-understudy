@@ -1,7 +1,7 @@
 // Markdown notes for a second brain. The page only offers them as files; it never writes into a vault.
 import { INTERVIEW, PARTS } from './interview.js';
 import { testQuestion } from './work.js';
-import { liveLines, quoteHolds } from './profile.js';
+import { liveLines, quoteHolds, whenAsked } from './profile.js';
 import { scoreRound, scoreAll, verdict } from './score.js';
 import { many } from './text.js';
 
@@ -22,7 +22,7 @@ ${tested}
 
 Version ${work.profile.version} of the profile, ${many(lines.length, 'line')}. Each one stands on the words under it.
 
-${lines.map((l) => `- ${safe(l.text)} (${l.id})\n${l.evidence.map((e) => `  - “${safe(e.quote)}” (${e.from}${quoteHolds(work, e) ? '' : ', this answer has changed since'})`).join('\n')}`).join('\n') || 'No line yet.'}
+${lines.map((l) => `- ${safe(l.text)} (${l.id})\n${l.evidence.map((e) => `  - “${safe(e.quote)}” (${e.from}${whenAsked(work, e.from)}${quoteHolds(work, e) ? '' : ', this answer has changed since'})`).join('\n')}`).join('\n') || 'No line yet.'}
 `;
 }
 

@@ -1,7 +1,7 @@
 // The blind test. The order is the point: freeze the profile, seal the predictions, only then answer, only then look.
 import { TESTSET } from './testset.js';
 import { answerFine, testQuestion } from './work.js';
-import { usableLines, correctLine, strikeLine, addOwnLine } from './profile.js';
+import { usableLines, whenAsked, correctLine, strikeLine, addOwnLine } from './profile.js';
 import { staysOut } from './limits.js';
 import { sha256 } from './sha256.js';
 import { Problem, clean, many } from './text.js';
@@ -43,7 +43,7 @@ export function predictionRequest(work, { stranger = false } = {}) {
   const round = mustBeOpen(work), questions = round.questions.map((q) => { const t = testQuestion(q.id); return `${q.id}  ${t[work.language]}\n${q.order.map((k) => `  ${q.codes[k]}  ${t.options[k][work.language]}`).join('\n')}`; }).join('\n\n');
   const who = stranger ? 'You know nothing about the person who will answer them. Predict what most people like that would pick.' : `The person who will answer them is described by the profile below. Predict what this person will pick, not what would be best.`;
   const grounds = stranger ? 'put a dash, because there is no profile here' : 'name the lines of the profile that led you there, or put a dash if none did and it is a guess';
-  const profile = stranger ? '' : `The profile\n\n${round.lines.map((l) => `${l.id}: ${l.text}\n${l.evidence.map((e) => `    in their words: “${e.quote.replace(/\s+/g, ' ')}”`).join('\n')}`).join('\n')}\n\n`;
+  const profile = stranger ? '' : `The profile\n\n${round.lines.map((l) => `${l.id}: ${l.text}\n${l.evidence.map((e) => `    in their words: “${e.quote.replace(/\s+/g, ' ')}”${whenAsked(work, e.from)}`).join('\n')}`).join('\n')}\n\n`;
   return `This is a blind test with ${questions.split('\n\n').length} questions, each with three options. ${who}
 
 Rules
@@ -135,10 +135,15 @@ export function review(work, n, id, { what, id: lineId, text }, now) {
   if (!round?.revealedAt) throw new Problem('The result of this round is not shown yet.');
   const miss = misses(round).find((m) => m.id === id);
   if (!miss) throw new Problem(`${id} was not predicted wrongly.`);
+  const evidence = { from: id, quote: wordsOf(work, id, miss.answer) };
   let line = lineId;
-  if (what === 'line') correctLine(work, lineId, text, now);
+  if (what === 'line') {
+    correctLine(work, lineId, text, now);
+    const changed = work.profile.lines.find((l) => l.id === lineId);
+    if (!changed.evidence.some((e) => e.from === id)) changed.evidence.push(evidence);
+  }
   else if (what === 'strike') strikeLine(work, lineId, now);
-  else if (what === 'new') line = addOwnLine(work, text, { from: id, quote: wordsOf(work, id, miss.answer) }, now).id;
+  else if (what === 'new') line = addOwnLine(work, text, evidence, now).id;
   else if (what !== 'exception') throw new Problem('A wrong prediction ends in another wording, a line less, a line more, or as an exception.');
   round.reviews[id] = what === 'exception' ? { what, at: now } : { what, id: line, at: now };
 }

@@ -1,0 +1,980 @@
+{
+  "format": "digital-understudy",
+  "version": 1,
+  "madeUp": true,
+  "name": "Linh (made up), 34, keeps the books of a flower shop",
+  "language": "en",
+  "created": "2026-12-20T02:00:00.000Z",
+  "changed": "2026-12-20T02:00:00.000Z",
+  "rev": 0,
+  "answers": {
+    "Q01": {
+      "text": "I sorted the seed drawers in the shop. The empty jars had been standing next to them since Monday, so I only had to begin. Without the jars I would have put it off.",
+      "at": "2026-12-20T02:30:00.000Z"
+    },
+    "Q02": {
+      "text": "Bản tổng kết quý. Tôi để đó gần hai tuần, rồi làm trong một buổi vì kiểm toán viên hẹn đến sáng thứ Năm.",
+      "at": "2026-12-20T02:30:00.000Z"
+    },
+    "Q03": {
+      "text": "Tôi làm hết mấy việc nhỏ trước cho trống đầu, rồi mới đụng đến việc lớn.",
+      "at": "2026-12-20T02:30:00.000Z"
+    },
+    "Q04": {
+      "text": "A course on flower photography. I noticed that I kept opening the books of the shop instead, so I stopped after the third lesson.",
+      "at": "2026-12-20T02:30:00.000Z"
+    },
+    "Q05": {
+      "text": "Khi hai cột khớp nhau thì tôi dừng. Bảng tính tháng trước nhìn hơi xấu, nhưng số đúng nên tôi gửi luôn.",
+      "at": "2026-12-20T02:30:00.000Z"
+    },
+    "Q07": {
+      "text": "On one sheet of paper, everything, also the small things. In my head I keep nothing, because then I wake up at night.",
+      "at": "2026-12-20T02:30:00.000Z"
+    },
+    "Q08": {
+      "text": "I did half of it on the first evening and the rest three days before the date. I do not like to run for things.",
+      "at": "2026-12-20T02:30:00.000Z"
+    },
+    "Q09": {
+      "text": "Tôi bỏ mấy việc tự mình đặt ra. Việc đã hẹn với người khác thì tôi giữ.",
+      "at": "2026-12-20T02:30:00.000Z"
+    },
+    "Q12": {
+      "text": "I had planned every hour of a Saturday. By ten it was wrong. Now I write down three things and leave the rest of the day empty.",
+      "at": "2026-12-20T02:30:00.000Z"
+    },
+    "Q13": {
+      "text": "A desk lamp. I compared three, but in the end I took the one that the woman in the shop had used herself for years.",
+      "at": "2026-12-20T02:30:00.000Z"
+    },
+    "Q16": {
+      "text": "A cheap label printer. My sister had warned me about the ribbons.",
+      "at": "2026-12-20T02:30:00.000Z"
+    },
+    "Q18": {
+      "text": "I read the bad reviews first and look whether the same fault comes up again. Once I ignored that and bought a kettle that leaked.",
+      "at": "2026-12-20T02:30:00.000Z"
+    },
+    "Q19": {
+      "text": "Tôi đọc hết tờ hướng dẫn trước, rồi mới bấm nút đầu tiên.",
+      "at": "2026-12-20T02:30:00.000Z"
+    },
+    "Q22": {
+      "text": "I go back to the paper it came from. When the supplier says we owe them for tulips, I look for the delivery slip, not for a second opinion.",
+      "at": "2026-12-20T02:30:00.000Z"
+    },
+    "Q24": {
+      "text": "The bookkeeping program changed last year and I kept the old one until the shop next door had worked with the new one for six months.",
+      "at": "2026-12-20T02:30:00.000Z"
+    },
+    "Q31": {
+      "text": "I took over the books of a second shop. I asked for a week to look at their folders before I said yes. What I left open was how long I would do it.",
+      "at": "2026-12-20T02:30:00.000Z"
+    },
+    "Q33": {
+      "text": "Tôi báo ngay, kèm con số đúng. Để lâu thì khó nói hơn.",
+      "at": "2026-12-20T02:30:00.000Z"
+    },
+    "Q25": {
+      "skipped": true,
+      "at": "2026-12-20T03:00:00.000Z"
+    },
+    "Q26": {
+      "skipped": true,
+      "at": "2026-12-20T03:00:00.000Z"
+    },
+    "Q27": {
+      "skipped": true,
+      "at": "2026-12-20T03:00:00.000Z"
+    },
+    "Q28": {
+      "skipped": true,
+      "at": "2026-12-20T03:00:00.000Z"
+    },
+    "Q29": {
+      "skipped": true,
+      "at": "2026-12-20T03:00:00.000Z"
+    }
+  },
+  "profile": {
+    "version": 8,
+    "lines": [
+      {
+        "id": "P1",
+        "text": "Begins a job when what it needs is already lying there, and puts it off when it is not.",
+        "by": "claude",
+        "state": "struck",
+        "evidence": [
+          {
+            "from": "Q01",
+            "quote": "The empty jars had been standing next to them since Monday, so I only had to begin"
+          }
+        ],
+        "history": [
+          {
+            "at": "2026-12-21T03:30:00.000Z",
+            "what": "struck out"
+          }
+        ],
+        "at": "2026-12-20T04:00:00.000Z"
+      },
+      {
+        "id": "P2",
+        "text": "Finishes a postponed job in one go once another person has a date for it.",
+        "by": "claude",
+        "state": "live",
+        "evidence": [
+          {
+            "from": "Q02",
+            "quote": "làm trong một buổi vì kiểm toán viên hẹn đến sáng thứ Năm"
+          }
+        ],
+        "history": [],
+        "at": "2026-12-20T04:00:00.000Z"
+      },
+      {
+        "id": "P3",
+        "text": "Clears the small tasks first and takes the large one afterwards.",
+        "by": "claude",
+        "state": "live",
+        "evidence": [
+          {
+            "from": "Q03",
+            "quote": "Tôi làm hết mấy việc nhỏ trước cho trống đầu"
+          }
+        ],
+        "history": [],
+        "at": "2026-12-20T04:00:00.000Z"
+      },
+      {
+        "id": "P4",
+        "text": "Stops working on something as soon as it is correct, even if it does not look nice.",
+        "by": "claude",
+        "state": "live",
+        "evidence": [
+          {
+            "from": "Q05",
+            "quote": "số đúng nên tôi gửi luôn"
+          }
+        ],
+        "history": [],
+        "at": "2026-12-20T04:00:00.000Z"
+      },
+      {
+        "id": "P5",
+        "text": "Starts early and leaves a margin before a date.",
+        "by": "claude",
+        "state": "live",
+        "evidence": [
+          {
+            "from": "Q08",
+            "quote": "the rest three days before the date"
+          },
+          {
+            "from": "Q08",
+            "quote": "I do not like to run for things"
+          }
+        ],
+        "history": [],
+        "at": "2026-12-20T04:00:00.000Z"
+      },
+      {
+        "id": "P6",
+        "text": "Keeps what was promised to others and drops what was only planned for herself.",
+        "by": "claude",
+        "state": "live",
+        "evidence": [
+          {
+            "from": "Q09",
+            "quote": "Việc đã hẹn với người khác thì tôi giữ"
+          }
+        ],
+        "history": [],
+        "at": "2026-12-20T04:00:00.000Z"
+      },
+      {
+        "id": "P7",
+        "text": "Reads the instructions to the end before trying anything.",
+        "by": "claude",
+        "state": "live",
+        "evidence": [
+          {
+            "from": "Q19",
+            "quote": "Tôi đọc hết tờ hướng dẫn trước"
+          }
+        ],
+        "history": [],
+        "at": "2026-12-20T04:00:00.000Z"
+      },
+      {
+        "id": "P8",
+        "text": "Checks a doubtful figure at its source instead of asking for another opinion.",
+        "by": "claude",
+        "state": "live",
+        "evidence": [
+          {
+            "from": "Q22",
+            "quote": "I go back to the paper it came from"
+          }
+        ],
+        "history": [],
+        "at": "2026-12-20T04:00:00.000Z"
+      },
+      {
+        "id": "P9",
+        "text": "Changes a working tool only after others have used the new one for a while.",
+        "by": "claude",
+        "state": "live",
+        "evidence": [
+          {
+            "from": "Q24",
+            "quote": "I kept the old one until the shop next door had worked with the new one for six months"
+          }
+        ],
+        "history": [],
+        "at": "2026-12-20T04:00:00.000Z"
+      },
+      {
+        "id": "P10",
+        "text": "Asks for time to look into it before saying yes to something new.",
+        "by": "claude",
+        "state": "live",
+        "evidence": [
+          {
+            "from": "Q31",
+            "quote": "I asked for a week to look at their folders before I said yes"
+          }
+        ],
+        "history": [],
+        "at": "2026-12-20T04:00:00.000Z"
+      },
+      {
+        "id": "P11",
+        "text": "Reports her own mistake at once, together with the correction.",
+        "by": "claude",
+        "state": "live",
+        "evidence": [
+          {
+            "from": "Q33",
+            "quote": "Tôi báo ngay, kèm con số đúng"
+          }
+        ],
+        "history": [],
+        "at": "2026-12-20T04:00:00.000Z"
+      },
+      {
+        "id": "P12",
+        "text": "Buys a thing that will do on the spot. Compares only when somebody warns her about a fault.",
+        "by": "claude",
+        "state": "live",
+        "evidence": [
+          {
+            "from": "Q13",
+            "quote": "I compared three"
+          },
+          {
+            "from": "T08",
+            "quote": "Take the pair in the shop"
+          }
+        ],
+        "history": [
+          {
+            "at": "2026-12-20T04:10:00.000Z",
+            "what": "corrected",
+            "was": "Compares many offers for a long time before buying."
+          },
+          {
+            "at": "2026-12-21T03:20:00.000Z",
+            "what": "corrected",
+            "was": "Buys what somebody has used for a long time, after a short comparison."
+          }
+        ],
+        "at": "2026-12-20T04:00:00.000Z"
+      },
+      {
+        "id": "P13",
+        "text": "Waits when a group is silent, instead of filling the gap.",
+        "by": "you",
+        "state": "live",
+        "evidence": [
+          {
+            "from": "T14",
+            "quote": "Wait a little longer"
+          }
+        ],
+        "history": [],
+        "at": "2026-12-21T03:20:00.000Z"
+      },
+      {
+        "id": "P14",
+        "text": "Begins with what is good when judging the work of others, then names the one large fault.",
+        "by": "you",
+        "state": "live",
+        "evidence": [
+          {
+            "from": "T15",
+            "quote": "First what is good, then the large fault"
+          }
+        ],
+        "history": [],
+        "at": "2026-12-21T03:20:00.000Z"
+      },
+      {
+        "id": "P15",
+        "text": "Takes help when it is offered.",
+        "by": "you",
+        "state": "live",
+        "evidence": [
+          {
+            "from": "T16",
+            "quote": "Accept"
+          }
+        ],
+        "history": [],
+        "at": "2026-12-21T03:20:00.000Z"
+      },
+      {
+        "id": "P16",
+        "text": "Goes along with a group when the matter is small.",
+        "by": "you",
+        "state": "live",
+        "evidence": [
+          {
+            "from": "T17",
+            "quote": "Go along with it"
+          }
+        ],
+        "history": [],
+        "at": "2026-12-21T03:20:00.000Z"
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "n": 1,
+      "code": "R1-A3DD",
+      "startedAt": "2026-12-21T02:00:00.000Z",
+      "profileVersion": 2,
+      "lines": [
+        {
+          "id": "P1",
+          "text": "Begins a job when what it needs is already lying there, and puts it off when it is not.",
+          "evidence": [
+            {
+              "from": "Q01",
+              "quote": "The empty jars had been standing next to them since Monday, so I only had to begin"
+            }
+          ]
+        },
+        {
+          "id": "P2",
+          "text": "Finishes a postponed job in one go once another person has a date for it.",
+          "evidence": [
+            {
+              "from": "Q02",
+              "quote": "làm trong một buổi vì kiểm toán viên hẹn đến sáng thứ Năm"
+            }
+          ]
+        },
+        {
+          "id": "P3",
+          "text": "Clears the small tasks first and takes the large one afterwards.",
+          "evidence": [
+            {
+              "from": "Q03",
+              "quote": "Tôi làm hết mấy việc nhỏ trước cho trống đầu"
+            }
+          ]
+        },
+        {
+          "id": "P4",
+          "text": "Stops working on something as soon as it is correct, even if it does not look nice.",
+          "evidence": [
+            {
+              "from": "Q05",
+              "quote": "số đúng nên tôi gửi luôn"
+            }
+          ]
+        },
+        {
+          "id": "P5",
+          "text": "Starts early and leaves a margin before a date.",
+          "evidence": [
+            {
+              "from": "Q08",
+              "quote": "the rest three days before the date"
+            },
+            {
+              "from": "Q08",
+              "quote": "I do not like to run for things"
+            }
+          ]
+        },
+        {
+          "id": "P6",
+          "text": "Keeps what was promised to others and drops what was only planned for herself.",
+          "evidence": [
+            {
+              "from": "Q09",
+              "quote": "Việc đã hẹn với người khác thì tôi giữ"
+            }
+          ]
+        },
+        {
+          "id": "P7",
+          "text": "Reads the instructions to the end before trying anything.",
+          "evidence": [
+            {
+              "from": "Q19",
+              "quote": "Tôi đọc hết tờ hướng dẫn trước"
+            }
+          ]
+        },
+        {
+          "id": "P8",
+          "text": "Checks a doubtful figure at its source instead of asking for another opinion.",
+          "evidence": [
+            {
+              "from": "Q22",
+              "quote": "I go back to the paper it came from"
+            }
+          ]
+        },
+        {
+          "id": "P9",
+          "text": "Changes a working tool only after others have used the new one for a while.",
+          "evidence": [
+            {
+              "from": "Q24",
+              "quote": "I kept the old one until the shop next door had worked with the new one for six months"
+            }
+          ]
+        },
+        {
+          "id": "P10",
+          "text": "Asks for time to look into it before saying yes to something new.",
+          "evidence": [
+            {
+              "from": "Q31",
+              "quote": "I asked for a week to look at their folders before I said yes"
+            }
+          ]
+        },
+        {
+          "id": "P11",
+          "text": "Reports her own mistake at once, together with the correction.",
+          "evidence": [
+            {
+              "from": "Q33",
+              "quote": "Tôi báo ngay, kèm con số đúng"
+            }
+          ]
+        },
+        {
+          "id": "P12",
+          "text": "Buys what somebody has used for a long time, after a short comparison.",
+          "evidence": [
+            {
+              "from": "Q13",
+              "quote": "I compared three"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "T01",
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "codes": [
+            "A8",
+            "F3",
+            "G5"
+          ]
+        },
+        {
+          "id": "T02",
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "codes": [
+            "H6",
+            "B5",
+            "F7"
+          ]
+        },
+        {
+          "id": "T03",
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "codes": [
+            "G3",
+            "G6",
+            "N7"
+          ]
+        },
+        {
+          "id": "T04",
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "codes": [
+            "G4",
+            "Z6",
+            "Z3"
+          ]
+        },
+        {
+          "id": "T05",
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "codes": [
+            "M5",
+            "D3",
+            "D9"
+          ]
+        },
+        {
+          "id": "T06",
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "codes": [
+            "S5",
+            "B2",
+            "A7"
+          ]
+        },
+        {
+          "id": "T07",
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "codes": [
+            "F2",
+            "F9",
+            "W4"
+          ]
+        },
+        {
+          "id": "T08",
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "codes": [
+            "C9",
+            "Y6",
+            "W7"
+          ]
+        },
+        {
+          "id": "T09",
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "codes": [
+            "J3",
+            "X9",
+            "N3"
+          ]
+        },
+        {
+          "id": "T10",
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "codes": [
+            "E5",
+            "E3",
+            "M7"
+          ]
+        },
+        {
+          "id": "T11",
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "codes": [
+            "S7",
+            "W8",
+            "V2"
+          ]
+        },
+        {
+          "id": "T12",
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "codes": [
+            "C6",
+            "C2",
+            "B6"
+          ]
+        },
+        {
+          "id": "T13",
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "codes": [
+            "X4",
+            "M2",
+            "D2"
+          ]
+        },
+        {
+          "id": "T14",
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "codes": [
+            "K8",
+            "N5",
+            "M6"
+          ]
+        },
+        {
+          "id": "T15",
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "codes": [
+            "K5",
+            "X2",
+            "H7"
+          ]
+        },
+        {
+          "id": "T16",
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "codes": [
+            "U8",
+            "C5",
+            "K4"
+          ]
+        },
+        {
+          "id": "T17",
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "codes": [
+            "A5",
+            "A4",
+            "Z5"
+          ]
+        },
+        {
+          "id": "T18",
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "codes": [
+            "X7",
+            "F4",
+            "W5"
+          ]
+        },
+        {
+          "id": "T19",
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "codes": [
+            "M4",
+            "Z8",
+            "B3"
+          ]
+        },
+        {
+          "id": "T20",
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "codes": [
+            "J2",
+            "E8",
+            "Y9"
+          ]
+        }
+      ],
+      "understudy": {
+        "picks": {
+          "T01": {
+            "option": 2,
+            "sure": 55,
+            "lines": [
+              "P3"
+            ]
+          },
+          "T02": {
+            "option": 0,
+            "sure": 75,
+            "lines": [
+              "P4"
+            ]
+          },
+          "T03": {
+            "option": 0,
+            "sure": 45,
+            "lines": []
+          },
+          "T04": {
+            "option": 0,
+            "sure": 85,
+            "lines": [
+              "P3"
+            ]
+          },
+          "T05": {
+            "option": 1,
+            "sure": 60,
+            "lines": [
+              "P6"
+            ]
+          },
+          "T06": {
+            "option": 0,
+            "sure": 80,
+            "lines": [
+              "P5"
+            ]
+          },
+          "T07": {
+            "option": 2,
+            "sure": 50,
+            "lines": [
+              "P6"
+            ]
+          },
+          "T08": {
+            "option": 2,
+            "sure": 55,
+            "lines": [
+              "P12"
+            ]
+          },
+          "T09": {
+            "option": 0,
+            "sure": 50,
+            "lines": []
+          },
+          "T10": {
+            "option": 0,
+            "sure": 60,
+            "lines": [
+              "P9"
+            ]
+          },
+          "T11": {
+            "option": 1,
+            "sure": 90,
+            "lines": [
+              "P7"
+            ]
+          },
+          "T12": {
+            "option": 0,
+            "sure": 40,
+            "lines": []
+          },
+          "T13": {
+            "option": 2,
+            "sure": 90,
+            "lines": [
+              "P8"
+            ]
+          },
+          "T14": {
+            "option": 1,
+            "sure": 38,
+            "lines": []
+          },
+          "T15": {
+            "option": 0,
+            "sure": 45,
+            "lines": [
+              "P4"
+            ]
+          },
+          "T16": {
+            "option": 1,
+            "sure": 40,
+            "lines": []
+          },
+          "T17": {
+            "option": 1,
+            "sure": 40,
+            "lines": []
+          },
+          "T18": {
+            "option": 1,
+            "sure": 85,
+            "lines": [
+              "P10"
+            ]
+          },
+          "T19": {
+            "option": 0,
+            "sure": 90,
+            "lines": [
+              "P11"
+            ]
+          },
+          "T20": {
+            "option": 2,
+            "sure": 75,
+            "lines": [
+              "P9"
+            ]
+          }
+        },
+        "sealedAt": "2026-12-21T02:20:00.000Z",
+        "fingerprint": "6afb7403a081eb594edce086fe09405e4e41deed7f4ab3426ae8314142e11b2c"
+      },
+      "stranger": null,
+      "answers": {
+        "T01": {
+          "option": 2
+        },
+        "T02": {
+          "option": 0
+        },
+        "T03": {
+          "option": 1
+        },
+        "T04": {
+          "option": 0
+        },
+        "T05": {
+          "option": 1
+        },
+        "T06": {
+          "option": 0
+        },
+        "T07": {
+          "option": 1
+        },
+        "T08": {
+          "option": 0
+        },
+        "T09": {
+          "option": 0
+        },
+        "T10": {
+          "none": true,
+          "text": "Tôi mang bánh mì ra ngồi bờ hồ."
+        },
+        "T11": {
+          "option": 1
+        },
+        "T12": {
+          "option": 1
+        },
+        "T13": {
+          "option": 2
+        },
+        "T14": {
+          "option": 2
+        },
+        "T15": {
+          "option": 2
+        },
+        "T16": {
+          "option": 0
+        },
+        "T17": {
+          "option": 2
+        },
+        "T18": {
+          "option": 1
+        },
+        "T19": {
+          "option": 0
+        },
+        "T20": {
+          "option": 2
+        }
+      },
+      "revealedAt": "2026-12-21T03:00:00.000Z",
+      "reviews": {
+        "T07": {
+          "what": "exception",
+          "at": "2026-12-21T03:20:00.000Z"
+        },
+        "T08": {
+          "what": "line",
+          "id": "P12",
+          "at": "2026-12-21T03:20:00.000Z"
+        },
+        "T14": {
+          "what": "new",
+          "id": "P13",
+          "at": "2026-12-21T03:20:00.000Z"
+        },
+        "T15": {
+          "what": "new",
+          "id": "P14",
+          "at": "2026-12-21T03:20:00.000Z"
+        },
+        "T16": {
+          "what": "new",
+          "id": "P15",
+          "at": "2026-12-21T03:20:00.000Z"
+        },
+        "T17": {
+          "what": "new",
+          "id": "P16",
+          "at": "2026-12-21T03:20:00.000Z"
+        }
+      }
+    }
+  ],
+  "discarded": 0
+}

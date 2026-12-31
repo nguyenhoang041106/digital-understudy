@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Understudy</title>
+<style>
+{{STYLE}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Digital Understudy</h1>
+    <p class="lead">Learns from your own answers how you choose, predicts what you would pick, and is scored against what you really say. It drafts and guesses. It never answers other people as you and never decides for you.</p>
+  </div>
+  <div class="tools">
+    <button id="save" type="button">Save to a file</button>
+    <button id="open" type="button">Open a file</button>
+    <button id="example" type="button">See the example</button>
+    <button id="remove" type="button">Remove from this browser</button>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+  </div>
+</header>
+<p id="banner" class="banner" hidden></p>
+<p id="message" class="message" role="status" hidden></p>
+<main>
+  <div class="tabs" role="tablist" aria-label="Steps">
+    <button type="button" role="tab" id="tab-interview" data-view="interview" aria-controls="view" aria-selected="true">1. Interview</button>
+    <button type="button" role="tab" id="tab-profile" data-view="profile" aria-controls="view" aria-selected="false" tabindex="-1">2. Profile</button>
+    <button type="button" role="tab" id="tab-test" data-view="test" aria-controls="view" aria-selected="false" tabindex="-1">3. Blind test</button>
+    <button type="button" role="tab" id="tab-result" data-view="result" aria-controls="view" aria-selected="false" tabindex="-1">4. Result</button>
+  </div>
+  <div id="view" role="tabpanel" aria-labelledby="tab-interview"></div>
+  <p class="quiet">Version {{VERSION}}. Works offline: this page is not allowed to load or send anything. What you write is kept in this browser on this computer, where another page opened from this computer’s disk could read it. Save to a file to be safe, and keep that file private.</p>
+</main>
+<script>
+{{SCRIPT}}
+</script>
+</body>
+</html>

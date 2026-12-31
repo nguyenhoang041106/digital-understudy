@@ -1,6 +1,6 @@
 // The profile: what is asked of Claude, how its reply is read, and what the person changes himself.
 // A line exists only with a quote that stands word for word in one of his answers.
-import { interviewQuestion, usable } from './work.js';
+import { interviewQuestion, testQuestion, usable } from './work.js';
 import { labelIn, staysOut, kindsText } from './limits.js';
 import { Problem, clean, loose, holds, wordsIn, unquote } from './text.js';
 
@@ -14,6 +14,8 @@ export function quoteHolds(work, { from, quote }) {
   if (from.startsWith('T')) return true;
   return usable(work).use.includes(from) && holds(work.answers[from].text, quote);
 }
+// An option of a test question says little without its question.
+export const whenAsked = (work, from) => (from.startsWith('T') ? `, when asked: ${testQuestion(from)[work.language]}` : '');
 const standing = (work, line) => line.evidence.filter((e) => quoteHolds(work, e));
 
 // The live lines that still have a quote, with those quotes only. The others wait until he settles them.
