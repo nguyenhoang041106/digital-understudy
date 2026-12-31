@@ -23,6 +23,5 @@ with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as out:
         for f in sorted(files.iterdir()):
             if f.is_file(): out.write(f, f"{top}/{folder}/{f.name}")
     for name in source.namelist():
-        if not name.endswith("/") and not name.startswith("examples/"): out.writestr(f"{top}/Source code/{name}", source.read(name))
-    out.write(root / "examples/example-person.json", f"{top}/Source code/examples/example-person.json")
+        if not name.endswith("/"): out.writestr(f"{top}/Source code/{name}", source.read(name))
 print(f"Packed {target.name}, {target.stat().st_size // 1024} KB")
